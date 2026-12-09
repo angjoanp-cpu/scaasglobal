@@ -25,6 +25,81 @@
     "description": "Strategic Continuity as a Service, supply chain operations support, demand planning, inventory management, supplier coordination, and practical operations systems."
   }
   </script>
+  <style>
+    /* StockVelocity plan comparison */
+    .sv-plans .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+    .sv-plans { margin-top: 3rem; }
+    .sv-plans h3 { margin: 0 0 .5rem; font-size: 1.5rem; }
+    .sv-plans > p { margin: 0 0 1.25rem; }
+    .sv-table-wrap { overflow-x: auto; border: 1px solid rgba(16,24,39,.15); border-radius: 12px; background: #fff; }
+    .sv-table-wrap:focus-visible { outline: 3px solid #2563eb; outline-offset: 2px; }
+    .sv-plans-table { width: 100%; min-width: 640px; border-collapse: collapse; font-size: .95rem; color: #101827; }
+    .sv-plans-table th, .sv-plans-table td { padding: .7rem .9rem; border-bottom: 1px solid rgba(16,24,39,.08); text-align: center; vertical-align: middle; }
+    .sv-plans-table tbody th[scope="row"] { text-align: left; font-weight: 500; }
+    .sv-plans-table thead th { font-size: 1.05rem; font-weight: 700; vertical-align: bottom; padding-top: 1.1rem; }
+    .sv-plans-table thead th span { display: block; margin-top: .25rem; font-size: .85rem; font-weight: 500; color: #4b5563; }
+    .sv-plans-table thead th em { display: block; margin: 0 auto .35rem; width: max-content; padding: .15rem .55rem; border-radius: 999px; background: #101827; color: #fff; font-size: .7rem; font-style: normal; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; }
+    .sv-plans-table .sv-col-featured, .sv-plans-table td:nth-child(4) { background: rgba(37,99,235,.06); }
+    .sv-plans-table .sv-group th { background: #f3f4f6; text-align: left; font-size: .78rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #374151; padding: .5rem .9rem; }
+    .sv-plans-table .sv-yes { color: #047857; font-weight: 600; }
+    .sv-plans-table .sv-no { color: #9ca3af; }
+    .sv-plans-table tbody th[scope="row"] { position: sticky; left: 0; background: #fff; z-index: 1; }
+    .sv-plans-table .sv-group th { position: static; }
+    @media (max-width: 640px) { .sv-plans-table { min-width: 520px; font-size: .8rem; } .sv-plans-table th, .sv-plans-table td { padding: .55rem .4rem; } .sv-plans-table tbody th[scope="row"] { width: 8.5rem; min-width: 8.5rem; } .sv-plans-table thead th { font-size: .9rem; } .sv-plans-table thead th span { font-size: .72rem; } .sv-plans::after { content: "Swipe the table to see all plans"; display: block; margin-top: .5rem; font-size: .8rem; color: #6b7280; } }
+    /* Planning Pilot card */
+    .sv-pilot { max-width: 760px; margin: 0 auto; padding: 0 !important; overflow: hidden; border-radius: 18px; background: #fff; color: #101827; border: 1px solid rgba(16,24,39,.12); box-shadow: 0 18px 40px rgba(16,24,39,.12); text-align: left; }
+    .sv-pilot h3, .sv-pilot h4, .sv-pilot p, .sv-pilot ul, .sv-pilot ol { margin: 0; }
+    .svp-top { background: #101827; color: #fff; padding: 2rem 2rem 1.75rem; }
+    .svp-label { display: inline-block; padding: .3rem .7rem; border-radius: 999px; background: #facc15; color: #101827; font-size: .72rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+    .svp-top h3 { margin-top: .9rem; font-size: 1.75rem; line-height: 1.2; color: #fff; }
+    .svp-promise { margin-top: .6rem !important; font-size: 1.1rem; line-height: 1.5; color: #d1d5db; }
+    .svp-price { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: .75rem 1.5rem; padding: 1.5rem 2rem; background: #f8fafc; border-bottom: 1px solid rgba(16,24,39,.08); }
+    .svp-amount { display: flex; align-items: baseline; gap: .6rem; flex-wrap: wrap; }
+    .svp-now { font-size: 2.75rem; font-weight: 800; line-height: 1; letter-spacing: -.02em; }
+    .svp-term { color: #4b5563; font-weight: 500; }
+    .svp-value { display: flex; flex-direction: column; align-items: flex-end; gap: .35rem; }
+    .svp-value s { color: #6b7280; }
+    .svp-badge { padding: .35rem .75rem; border-radius: 8px; background: #dcfce7; color: #065f46; font-size: .85rem; font-weight: 700; }
+    .svp-value-note { flex-basis: 100%; font-size: .78rem; color: #6b7280; }
+    .svp-block { padding: 1.5rem 2rem 0; }
+    .svp-block h4 { font-size: .8rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #374151; margin-bottom: .9rem !important; }
+    .svp-outcomes { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: .75rem; }
+    .svp-outcomes li { padding: .9rem 1rem .9rem 2.6rem; border-radius: 12px; border: 1px solid rgba(16,24,39,.1); position: relative; }
+    .svp-outcomes li::before { content: "\2713"; position: absolute; left: 1rem; top: .9rem; width: 1.15rem; height: 1.15rem; border-radius: 50%; background: #047857; color: #fff; font-size: .7rem; font-weight: 700; display: grid; place-items: center; }
+    .svp-outcomes strong { display: block; font-size: 1rem; }
+    .svp-outcomes span { display: block; margin-top: .2rem; font-size: .88rem; line-height: 1.45; color: #4b5563; }
+    .svp-steps { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: .75rem; counter-reset: svp; }
+    .svp-steps li { position: relative; padding-top: 1.1rem; border-top: 3px solid #101827; font-size: .84rem; line-height: 1.45; color: #4b5563; }
+    .svp-steps li:last-child { border-top-color: #047857; }
+    .svp-steps span { display: block; font-size: .72rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #6b7280; }
+    .svp-steps strong { display: block; margin: .15rem 0 .25rem; font-size: 1rem; color: #101827; }
+    .svp-chips { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem; }
+    .svp-chips li { padding: .4rem .75rem; border-radius: 999px; background: #eef2ff; color: #1e3a8a; font-size: .85rem; font-weight: 600; }
+    .svp-limits { margin-top: .8rem !important; font-size: .88rem; color: #4b5563; }
+    .svp-assure { list-style: none; margin: 1.5rem 2rem 0 !important; padding: 1.1rem 1.25rem; display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 1rem; border-radius: 12px; background: #f0fdf4; border: 1px solid #bbf7d0; }
+    .svp-assure li { font-size: .84rem; line-height: 1.45; color: #374151; }
+    .svp-assure strong { display: block; margin-bottom: .2rem; font-size: .95rem; color: #065f46; }
+    .svp-cta { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.5rem; padding: 1.75rem 2rem 0; }
+    .svp-btn { display: inline-flex !important; align-items: center; gap: .5rem; padding: 1rem 1.75rem !important; border-radius: 10px !important; background: #101827 !important; color: #fff !important; font-size: 1.05rem; font-weight: 700; text-decoration: none; transition: transform .15s ease, box-shadow .15s ease; }
+    .svp-btn:hover { transform: translateY(-1px); box-shadow: 0 8px 20px rgba(16,24,39,.25); }
+    .svp-btn:focus-visible, .svp-link:focus-visible, .svp-details summary:focus-visible { outline: 3px solid #2563eb; outline-offset: 3px; }
+    .svp-link { color: #1d4ed8; font-weight: 600; }
+    .svp-details { margin: 1.5rem 2rem 0; border-top: 1px solid rgba(16,24,39,.1); padding-top: 1rem; }
+    .svp-details summary { cursor: pointer; font-weight: 600; color: #374151; }
+    .svp-details ul { margin-top: .6rem !important; padding-left: 1.2rem; font-size: .9rem; line-height: 1.6; color: #4b5563; }
+    .sv-pilot .sv-pricing-note { margin: 1rem 2rem 1.75rem !important; font-size: .8rem; color: #6b7280; }
+    @media (prefers-reduced-motion: reduce) { .svp-btn { transition: none; } .svp-btn:hover { transform: none; } }
+    @media (max-width: 720px) { .svp-steps { grid-template-columns: repeat(2, minmax(0,1fr)); row-gap: 1.25rem; } .svp-assure { grid-template-columns: 1fr; } }
+    @media (max-width: 560px) { .svp-top, .svp-price, .svp-block, .svp-cta { padding-left: 1.25rem; padding-right: 1.25rem; } .svp-assure, .svp-details, .sv-pilot .sv-pricing-note { margin-left: 1.25rem !important; margin-right: 1.25rem !important; } .svp-outcomes { grid-template-columns: 1fr; } .svp-value { align-items: flex-start; } .svp-now { font-size: 2.3rem; } .svp-top h3 { font-size: 1.45rem; } .svp-btn { width: 100%; justify-content: center; } }
+    .sv-footnote { margin: 1rem 0 .5rem; font-size: .85rem; line-height: 1.55; color: #4b5563; }
+    .sv-faq { margin-top: 3rem; padding: 2rem; border-radius: 16px; background: #101827; color: #fff; text-align: left; }
+    .sv-faq h3 { margin: 0; font-size: 1.5rem; line-height: 1.3; color: #fff; }
+    .sv-faq-lead { margin: .75rem 0 1.5rem; font-size: 1.05rem; line-height: 1.55; color: #d1d5db; }
+    .sv-faq-points { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 1rem 1.5rem; }
+    .sv-faq-points li { padding-left: 1rem; border-left: 3px solid #facc15; font-size: .92rem; line-height: 1.55; color: #d1d5db; }
+    .sv-faq-points strong { display: block; margin-bottom: .25rem; font-size: 1rem; color: #fff; }
+    @media (max-width: 640px) { .sv-faq { padding: 1.5rem 1.25rem; } .sv-faq-points { grid-template-columns: 1fr; } }
+  </style>
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -157,68 +232,182 @@
           <p>In 60 days, we set up StockVelocity on your own sales, stock and supplier data, build your buffer stock and reorder plan with you, and run it live, so less cash sits in excess stock and fewer best-sellers run out.</p>
         </div>
 
-        <div class="sv-price-card">
-          <div class="sv-card-header">
-            <span class="sv-offer-label">FOUNDING CLIENT PROGRAM</span>
-            <h3>StockVelocity Planning Pilot</h3>
-            <p>A 60-day, done-with-you planning pilot for growing product and eCommerce brands. You get your own StockVelocity workspace and a SCaaS Global planner working alongside your team.</p>
-          </div>
-          <div class="sv-price-block">
-            <div class="sv-price">
-              <span class="sv-amount">&#8369;19,900</span>
-              <span class="sv-price-term">PHP / one-time</span>
+        <article class="sv-price-card sv-pilot" aria-labelledby="sv-pilot-title">
+          <header class="svp-top">
+            <span class="svp-label">Founding Client Program</span>
+            <h3 id="sv-pilot-title">StockVelocity Planning Pilot</h3>
+            <p class="svp-promise">In 60 days, know exactly what to reorder, when to order it, and how much cash is stuck in your stockroom.</p>
+          </header>
+
+          <div class="svp-price">
+            <div class="svp-amount">
+              <span class="svp-now">&#8369;19,900</span>
+              <span class="svp-term">one-time &middot; 60 days</span>
             </div>
-            <p>60-Day Pilot | One Business | Up to 1,500 SKUs, 3 Locations, 3 Users</p>
+            <div class="svp-value">
+              <s>&#8369;40,800 value</s>
+              <span class="svp-badge">100% credited to your first plan</span>
+            </div>
+            <p class="svp-value-note">Value = 2 months of the Growth plan (&#8369;25,800) + Growth onboarding (&#8369;15,000).</p>
           </div>
-          <div class="sv-inclusions">
-            <h4>How the 60 Days Run</h4>
-            <ul>
-              <li><strong>Weeks 1&ndash;2, Set up:</strong> your private StockVelocity workspace with sign-in; your products, 12 months of sales, current stock, open POs, supplier lead times and MOQs loaded and checked</li>
-              <li><strong>Weeks 3&ndash;4, Diagnose:</strong> Stock Health Report showing the cash tied up in excess stock and the SKUs at risk of running out</li>
-              <li><strong>Weeks 5&ndash;6, Plan:</strong> 90-day demand forecast, buffer stock and reorder point for each SKU, and a purchase order schedule</li>
-              <li><strong>Weeks 7&ndash;8, Run live:</strong> weekly 30-minute planning check-ins, forecast vs actual tracking, then a Pilot Results Report and readout</li>
+
+          <section class="svp-block" aria-labelledby="svp-get">
+            <h4 id="svp-get">You walk away with</h4>
+            <ul class="svp-outcomes">
+              <li><strong>Stock Health Report</strong><span>The peso value of cash tied up in excess stock, and the SKUs about to run out</span></li>
+              <li><strong>Buffer &amp; Reorder Plan</strong><span>Safety stock, reorder point and reorder quantity for every SKU</span></li>
+              <li><strong>90-Day Forecast &amp; PO Schedule</strong><span>What to order, from which vendor, and when, based on real lead times</span></li>
+              <li><strong>Pilot Results Report</strong><span>Before-and-after numbers and a readout with your recommended plan</span></li>
             </ul>
-          </div>
-          <div class="sv-inclusions">
-            <h4>Planning Tools You Can Use</h4>
-            <ul>
-              <li>Demand forecast, safety stock, reorder points and reorder quantities</li>
-              <li>Purchasing plan based on vendor lead times</li>
-              <li>Material requirements (MRP) for kits and products you assemble or produce</li>
-              <li>Landed cost per unit for imported items</li>
-              <li>Competitor watch on up to 5 competitor products, with a monthly SWOT</li>
-              <li>Monthly downloadable supply chain report</li>
+          </section>
+
+          <section class="svp-block" aria-labelledby="svp-how">
+            <h4 id="svp-how">How the 60 days run</h4>
+            <ol class="svp-steps">
+              <li><span>Weeks 1&ndash;2</span><strong>Set up</strong>Your private workspace; your sales, stock, POs and supplier lead times loaded and checked</li>
+              <li><span>Weeks 3&ndash;4</span><strong>Diagnose</strong>Excess stock, stockout risk and days of cover for every SKU</li>
+              <li><span>Weeks 5&ndash;6</span><strong>Plan</strong>Forecast, buffer stock, reorder points and your PO schedule</li>
+              <li><span>Weeks 7&ndash;8</span><strong>Run live</strong>Weekly 30-minute check-ins with your planner, then the readout</li>
+            </ol>
+          </section>
+
+          <section class="svp-block" aria-labelledby="svp-mods">
+            <h4 id="svp-mods">Everything in Growth, for 60 days</h4>
+            <ul class="svp-chips">
+              <li>Dashboard</li>
+              <li>Decision Center</li>
+              <li>AI Intelligence</li>
+              <li>Demand planning</li>
+              <li>Forecast accuracy</li>
+              <li>ABC/XYZ &amp; stock policy</li>
+              <li>Inventory planning</li>
+              <li>Order quantity optimizer</li>
+              <li>Landed cost scenarios</li>
+              <li>Cash requirements</li>
+              <li>MRP &amp; production</li>
+              <li>Purchasing</li>
+              <li>Sales orders</li>
+              <li>Inbound shipments</li>
+              <li>RMA &amp; returns</li>
+              <li>Batch &amp; expiry</li>
+              <li>Supplier performance</li>
+              <li>Revenue at risk</li>
+              <li>Downloadable Supply Chain Report</li>
             </ul>
+            <p class="svp-limits">Plus master data, stock ledger, receiving, audit controls and more. <a href="#sv-plans">See all modules</a><br>Up to 1,500 SKUs &middot; 3 stock locations &middot; 3 users &middot; a SCaaS Global planner on your side</p>
+          </section>
+
+          <ul class="svp-assure">
+            <li><strong>Pay once, keep it all</strong>The full &#8369;19,900 is credited if you subscribe within 14 days of the readout, and onboarding is free</li>
+            <li><strong>Nothing to rebuild</strong>Your workspace, data and settings carry straight over to your plan</li>
+            <li><strong>Your data stays yours</strong>Export it anytime; if you don&rsquo;t continue, it&rsquo;s deleted within 30 days</li>
+          </ul>
+
+          <div class="svp-cta">
+            <a href="mailto:info@scaasglobal.com?subject=StockVelocity%20Planning%20Pilot%20Application" class="sv-pricing-btn svp-btn">Apply for the Planning Pilot <span aria-hidden="true">&rarr;</span></a>
+            <a href="#sv-plans" class="svp-link">Compare plans after the pilot</a>
           </div>
-          <div class="sv-inclusions">
-            <h4>Support and Your Data</h4>
-            <ul>
-              <li>Chat and email support on business days, reply within 1 business day</li>
-              <li>Full data export at the end of the pilot</li>
-              <li>If you don&rsquo;t continue, your data is deleted within 30 days</li>
-            </ul>
-          </div>
-          <div class="sv-inclusions">
-            <h4>What We Need From You</h4>
+
+          <details class="svp-details">
+            <summary>What we need from you, and support</summary>
             <ul>
               <li>One owner who can approve purchasing decisions</li>
               <li>Your data files within 5 business days of kickoff</li>
               <li>30 minutes a week for the planning check-in</li>
+              <li>Support by chat and email on business days, with a reply within 1 business day</li>
             </ul>
-          </div>
-          <div class="sv-inclusions">
-            <h4>Continue After the Pilot</h4>
-            <ul>
-              <li>The full &#8369;19,900 is credited to your first subscription invoice if you sign within 14 days of the readout</li>
-              <li>Onboarding fee waived, and your workspace, data and settings carry over</li>
-              <li>Monthly plans from &#8369;4,900 (Starter), &#8369;12,900 (Growth) and &#8369;29,900 (Scale)</li>
-            </ul>
-          </div>
-          <a href="mailto:info@scaasglobal.com?subject=StockVelocity%20Planning%20Pilot%20Inquiry" class="sv-pricing-btn">
-            Apply for the Planning Pilot <span aria-hidden="true">&rarr;</span>
-          </a>
+          </details>
+
           <p class="sv-pricing-note">Prices are in Philippine pesos, before applicable taxes. Integrations with your store, marketplace or accounting tools and custom development can be discussed separately.</p>
+        </article>
+
+        <div class="sv-plans" id="sv-plans">
+          <h3>Compare StockVelocity Plans</h3>
+          <p>Start with the Planning Pilot, then choose the plan that fits. Yearly billing gives you 2 months free.</p>
+          <div class="sv-table-wrap" role="region" aria-labelledby="sv-plans-caption" tabindex="0">
+            <table class="sv-plans-table">
+              <caption id="sv-plans-caption" class="sr-only">What each StockVelocity plan includes</caption>
+              <thead>
+                <tr>
+                  <td></td>
+                  <th scope="col" class="sv-col-pilot">Planning Pilot<span>&#8369;19,900 one-time<br>60 days</span></th>
+                  <th scope="col">Starter<span>&#8369;4,900 / month</span></th>
+                  <th scope="col" class="sv-col-featured">Growth<em>Recommended</em><span>&#8369;12,900 / month</span></th>
+                  <th scope="col">Scale<span>&#8369;29,900 / month</span></th>
+                </tr>
+              </thead>
+              <tbody>
+              <tr class="sv-group"><th scope="rowgroup" colspan="5">Workspace</th></tr>
+              <tr><th scope="row">Dashboard</th><td class="sv-yes"><span aria-hidden="true">&#10003;</span><span class="sr-only">Included</span></td><td class="sv-yes"><span aria-hidden="true">&#10003;</span><span class="sr-only">Included</span></td><td class="sv-yes"><span aria-hidden="true">&#10003;</span><span class="sr-only">Included</span></td><td class="sv-yes"><span aria-hidden="true">&#10003;</span><span class="sr-only">Included</span></td></tr>
+              <tr><th scope="row">Decision Center</th><td class="sv-yes"><span aria-hidden="true">&#10003;</span><span class="sr-only">Included</span></td><td class="sv-no"><span aria-hidden="true">&ndash;</span><span class="sr-only">Not included</span></td><td class="sv-yes"><span aria-hidden="true">&#10003;</span><span class="sr-only">Included</span></td><td class="sv-yes"><span aria-hidden="true">&#10003;</span><span class="sr-only">Included</span></td></tr>
+              <tr><th scope="row">AI Intelligence: competitor watch + monthly SWOT</th><td class="sv-yes"><span aria-hidden="true">&#10003;</span> 5 products</td><td class="sv-no"><span aria-hidden="true">&ndash;</span><span class="sr-only">Not included</span></td><td class="sv-yes"><span aria-hidden="true">&#10003;</span> 5 products</td><td class="sv-yes"><span aria-hidden="true">&#10003;</span> 20 products</td></tr>
+              <tr class="sv-group"><th scope="rowgroup" colspan="5">Master data</th></tr>
+              <tr><th scope="row">Product, vendor and customer master</th><td class="sv-yes"><span aria-hidden="true">&#10003;</span><span class="sr-only">Included</span></td><td class="sv-yes"><span aria-hidden="true">&#10003;</span><span class="sr-only">Included</span></td><td class="sv-yes"><span aria-hidden="true">&#10003;</span><span class="sr-only">Included</span></td><td class="sv-yes"><span aria-hidden="true">&#10003;</span><span class="sr-only">Included</span></td></tr>
+              <tr><th scope="row">Sales channels</th><td class="sv-yes"><span aria-hidden="true">&#10003;</span><span class="sr-only">Included</span></td><td class="sv-yes"><span aria-hidden="true">&#10003;</span><span class="sr-only">Included</span></td><td class="sv-yes"><span aria-hidden="true">&#10003;</span><span class="sr-only">Included</span></td><td class="sv-yes"><span aria-hidden="true">&#10003;</span><span class="sr-only">Included</span></td></tr>
+              <tr><th scope="row">Locations</th><td>3</td><td>1</td><td>3</td><td>Unlimited</td></tr>
+              <tr><th scope="row">Serial register</th><td class="sv-yes"><span aria-hidden="true">&#10003;</span><span class="sr-only">Included</span></td><td class="sv-no"><span aria-hidden="true">&ndash;</span><span class="sr-only">Not included</span></td><td class="sv-yes"><span aria-hidden="true">&#10003;</span><span class="sr-only">Included</span></td><td class="sv-yes"><span aria-hidden="true">&#10003;</span><span class="sr-only">Included</span></td></tr>
+              <tr class="sv-group"><th scope="rowgroup" colspan="5">Demand &amp; forecasting</th></tr>
+              <tr><th scope="row">Demand planning (5 forecasting methods)</th><td class="sv-yes"><span aria-hidden="true">&#10003;</span><span class="sr-only">Included</span></td><td class="sv-yes"><span aria-hidden="true">&#10003;</span><span class="sr-only">Included</span></td><td class="sv-yes"><span aria-hidden="true">&#10003;</span><span class="sr-only">Included</span></td><td class="sv-yes"><span aria-hidden="true">&#10003;</span><span class="sr-only">Included</span></td></tr>
+              <tr><th scope="row">ABC/XYZ &amp; stock policy</th><td class="sv-yes"><span aria-hidden="true">&#10003;</span><span class="sr-only">Included</span></td><td class="sv-yes"><span aria-hidden="true">&#10003;</span><span class="sr-only">Included</span></td><td class="sv-yes"><span aria-hidden="true">&#10003;</span><span class="sr-only">Included</span></td><td class="sv-yes"><span aria-hidden="true">&#10003;</span><span class="sr-only">Included</span></td></tr>
+              <tr><th scope="row">Forecast accuracy</th><td class="sv-yes"><span aria-hidden="true">&#10003;</span><span class="sr-only">Included</span></td><td class="sv-no"><span aria-hidden="true">&ndash;</span><span class="sr-only">Not included</span></td><td class="sv-yes"><span aria-hidden="true">&#10003;</span><span class="sr-only">Included</span></td><td class="sv-yes"><span aria-hidden="true">&#10003;</span><span class="sr-only">Included</span></td></tr>
+              <tr><th scope="row">Forecast confidence</th><td class="sv-yes"><span aria-hidden="true">&#10003;</span><span class="sr-only">Included</span></td><td class="sv-no"><span aria-hidden="true">&ndash;</span><span class="sr-only">Not included</span></td><td class="sv-yes"><span aria-hidden="true">&#10003;</span><span class="sr-only">Included</span></td><td class="sv-yes"><span aria-hidden="true">&#10003;</span><span class="sr-only">Included</span></td></tr>
+              <tr class="sv-group"><th scope="rowgroup" colspan="5">Inventory &amp; replenishment</th></tr>
+              <tr><th scope="row">Inventory planning (safety stock, reorder points)</th><td class="sv-yes"><span aria-hidden="true">&#10003;</span><span class="sr-only">Included</span></td><td class="sv-yes"><span aria-hidden="true">&#10003;</span><span class="sr-only">Included</span></td><td class="sv-yes"><span aria-hidden="true">&#10003;</span><span class="sr-only">Included</span></td><td class="sv-yes"><span aria-hidden="true">&#10003;</span><span class="sr-only">Included</span></td></tr>
+              <tr><th scope="row">Order quantity optimizer</th><td class="sv-yes"><span aria-hidden="true">&#10003;</span><span class="sr-only">Included</span></td><td class="sv-no"><span aria-hidden="true">&ndash;</span><span class="sr-only">Not included</span></td><td class="sv-yes"><span aria-hidden="true">&#10003;</span><span class="sr-only">Included</span></td><td class="sv-yes"><span aria-hidden="true">&#10003;</span><span class="sr-only">Included</span></td></tr>
+              <tr><th scope="row">Landed cost scenarios</th><td class="sv-yes"><span aria-hidden="true">&#10003;</span><span class="sr-only">Included</span></td><td class="sv-no"><span aria-hidden="true">&ndash;</span><span class="sr-only">Not included</span></td><td class="sv-yes"><span aria-hidden="true">&#10003;</span><span class="sr-only">Included</span></td><td class="sv-yes"><span aria-hidden="true">&#10003;</span><span class="sr-only">Included</span></td></tr>
+              <tr><th scope="row">Cash requirements</th><td class="sv-yes"><span aria-hidden="true">&#10003;</span><span class="sr-only">Included</span></td><td class="sv-no"><span aria-hidden="true">&ndash;</span><span class="sr-only">Not included</span></td><td class="sv-yes"><span aria-hidden="true">&#10003;</span><span class="sr-only">Included</span></td><td class="sv-yes"><span aria-hidden="true">&#10003;</span><span class="sr-only">Included</span></td></tr>
+              <tr><th scope="row">Risk-adjusted PO simulator</th><td class="sv-no"><span aria-hidden="true">&ndash;</span><span class="sr-only">Not included</span></td><td class="sv-no"><span aria-hidden="true">&ndash;</span><span class="sr-only">Not included</span></td><td class="sv-no"><span aria-hidden="true">&ndash;</span><span class="sr-only">Not included</span></td><td class="sv-yes"><span aria-hidden="true">&#10003;</span><span class="sr-only">Included</span></td></tr>
+              <tr><th scope="row">Purchase budget optimizer</th><td class="sv-no"><span aria-hidden="true">&ndash;</span><span class="sr-only">Not included</span></td><td class="sv-no"><span aria-hidden="true">&ndash;</span><span class="sr-only">Not included</span></td><td class="sv-no"><span aria-hidden="true">&ndash;</span><span class="sr-only">Not included</span></td><td class="sv-yes"><span aria-hidden="true">&#10003;</span><span class="sr-only">Included</span></td></tr>
+              <tr><th scope="row">Warehouse optimization</th><td class="sv-no"><span aria-hidden="true">&ndash;</span><span class="sr-only">Not included</span></td><td class="sv-no"><span aria-hidden="true">&ndash;</span><span class="sr-only">Not included</span></td><td class="sv-no"><span aria-hidden="true">&ndash;</span><span class="sr-only">Not included</span></td><td class="sv-yes"><span aria-hidden="true">&#10003;</span><span class="sr-only">Included</span></td></tr>
+              <tr class="sv-group"><th scope="rowgroup" colspan="5">Promotions &amp; production</th></tr>
+              <tr><th scope="row">MRP &amp; production (BOM, work orders, kitting)</th><td class="sv-yes"><span aria-hidden="true">&#10003;</span><span class="sr-only">Included</span></td><td class="sv-no"><span aria-hidden="true">&ndash;</span><span class="sr-only">Not included</span></td><td class="sv-yes"><span aria-hidden="true">&#10003;</span><span class="sr-only">Included</span></td><td class="sv-yes"><span aria-hidden="true">&#10003;</span><span class="sr-only">Included</span></td></tr>
+              <tr><th scope="row">Promotion planning</th><td class="sv-no"><span aria-hidden="true">&ndash;</span><span class="sr-only">Not included</span></td><td class="sv-no"><span aria-hidden="true">&ndash;</span><span class="sr-only">Not included</span></td><td class="sv-no"><span aria-hidden="true">&ndash;</span><span class="sr-only">Not included</span></td><td class="sv-yes"><span aria-hidden="true">&#10003;</span><span class="sr-only">Included</span></td></tr>
+              <tr><th scope="row">Capacity &amp; deadline risk</th><td class="sv-no"><span aria-hidden="true">&ndash;</span><span class="sr-only">Not included</span></td><td class="sv-no"><span aria-hidden="true">&ndash;</span><span class="sr-only">Not included</span></td><td class="sv-no"><span aria-hidden="true">&ndash;</span><span class="sr-only">Not included</span></td><td class="sv-yes"><span aria-hidden="true">&#10003;</span><span class="sr-only">Included</span></td></tr>
+              <tr class="sv-group"><th scope="rowgroup" colspan="5">Orders &amp; fulfillment</th></tr>
+              <tr><th scope="row">Purchasing and purchase orders</th><td class="sv-yes"><span aria-hidden="true">&#10003;</span><span class="sr-only">Included</span></td><td class="sv-yes"><span aria-hidden="true">&#10003;</span><span class="sr-only">Included</span></td><td class="sv-yes"><span aria-hidden="true">&#10003;</span><span class="sr-only">Included</span></td><td class="sv-yes"><span aria-hidden="true">&#10003;</span><span class="sr-only">Included</span></td></tr>
+              <tr><th scope="row">Receiving</th><td class="sv-yes"><span aria-hidden="true">&#10003;</span><span class="sr-only">Included</span></td><td class="sv-yes"><span aria-hidden="true">&#10003;</span><span class="sr-only">Included</span></td><td class="sv-yes"><span aria-hidden="true">&#10003;</span><span class="sr-only">Included</span></td><td class="sv-yes"><span aria-hidden="true">&#10003;</span><span class="sr-only">Included</span></td></tr>
+              <tr><th scope="row">Sales orders</th><td class="sv-yes"><span aria-hidden="true">&#10003;</span><span class="sr-only">Included</span></td><td class="sv-no"><span aria-hidden="true">&ndash;</span><span class="sr-only">Not included</span></td><td class="sv-yes"><span aria-hidden="true">&#10003;</span><span class="sr-only">Included</span></td><td class="sv-yes"><span aria-hidden="true">&#10003;</span><span class="sr-only">Included</span></td></tr>
+              <tr><th scope="row">Inbound shipments</th><td class="sv-yes"><span aria-hidden="true">&#10003;</span><span class="sr-only">Included</span></td><td class="sv-no"><span aria-hidden="true">&ndash;</span><span class="sr-only">Not included</span></td><td class="sv-yes"><span aria-hidden="true">&#10003;</span><span class="sr-only">Included</span></td><td class="sv-yes"><span aria-hidden="true">&#10003;</span><span class="sr-only">Included</span></td></tr>
+              <tr><th scope="row">RMA &amp; returns</th><td class="sv-yes"><span aria-hidden="true">&#10003;</span><span class="sr-only">Included</span></td><td class="sv-no"><span aria-hidden="true">&ndash;</span><span class="sr-only">Not included</span></td><td class="sv-yes"><span aria-hidden="true">&#10003;</span><span class="sr-only">Included</span></td><td class="sv-yes"><span aria-hidden="true">&#10003;</span><span class="sr-only">Included</span></td></tr>
+              <tr><th scope="row">Available-to-promise</th><td class="sv-no"><span aria-hidden="true">&ndash;</span><span class="sr-only">Not included</span></td><td class="sv-no"><span aria-hidden="true">&ndash;</span><span class="sr-only">Not included</span></td><td class="sv-no"><span aria-hidden="true">&ndash;</span><span class="sr-only">Not included</span></td><td class="sv-yes"><span aria-hidden="true">&#10003;</span><span class="sr-only">Included</span></td></tr>
+              <tr class="sv-group"><th scope="rowgroup" colspan="5">Inventory control</th></tr>
+              <tr><th scope="row">Stock ledger</th><td class="sv-yes"><span aria-hidden="true">&#10003;</span><span class="sr-only">Included</span></td><td class="sv-yes"><span aria-hidden="true">&#10003;</span><span class="sr-only">Included</span></td><td class="sv-yes"><span aria-hidden="true">&#10003;</span><span class="sr-only">Included</span></td><td class="sv-yes"><span aria-hidden="true">&#10003;</span><span class="sr-only">Included</span></td></tr>
+              <tr><th scope="row">Inventory health</th><td class="sv-yes"><span aria-hidden="true">&#10003;</span><span class="sr-only">Included</span></td><td class="sv-yes"><span aria-hidden="true">&#10003;</span><span class="sr-only">Included</span></td><td class="sv-yes"><span aria-hidden="true">&#10003;</span><span class="sr-only">Included</span></td><td class="sv-yes"><span aria-hidden="true">&#10003;</span><span class="sr-only">Included</span></td></tr>
+              <tr><th scope="row">Adjustment approvals</th><td class="sv-yes"><span aria-hidden="true">&#10003;</span><span class="sr-only">Included</span></td><td class="sv-yes"><span aria-hidden="true">&#10003;</span><span class="sr-only">Included</span></td><td class="sv-yes"><span aria-hidden="true">&#10003;</span><span class="sr-only">Included</span></td><td class="sv-yes"><span aria-hidden="true">&#10003;</span><span class="sr-only">Included</span></td></tr>
+              <tr><th scope="row">Batch &amp; expiry</th><td class="sv-yes"><span aria-hidden="true">&#10003;</span><span class="sr-only">Included</span></td><td class="sv-yes"><span aria-hidden="true">&#10003;</span><span class="sr-only">Included</span></td><td class="sv-yes"><span aria-hidden="true">&#10003;</span><span class="sr-only">Included</span></td><td class="sv-yes"><span aria-hidden="true">&#10003;</span><span class="sr-only">Included</span></td></tr>
+              <tr class="sv-group"><th scope="rowgroup" colspan="5">Analytics &amp; reporting</th></tr>
+              <tr><th scope="row">Downloadable Supply Chain Report</th><td class="sv-yes"><span aria-hidden="true">&#10003;</span><span class="sr-only">Included</span></td><td class="sv-yes"><span aria-hidden="true">&#10003;</span><span class="sr-only">Included</span></td><td class="sv-yes"><span aria-hidden="true">&#10003;</span><span class="sr-only">Included</span></td><td class="sv-yes"><span aria-hidden="true">&#10003;</span><span class="sr-only">Included</span></td></tr>
+              <tr><th scope="row">Supplier performance</th><td class="sv-yes"><span aria-hidden="true">&#10003;</span><span class="sr-only">Included</span></td><td class="sv-no"><span aria-hidden="true">&ndash;</span><span class="sr-only">Not included</span></td><td class="sv-yes"><span aria-hidden="true">&#10003;</span><span class="sr-only">Included</span></td><td class="sv-yes"><span aria-hidden="true">&#10003;</span><span class="sr-only">Included</span></td></tr>
+              <tr><th scope="row">Revenue at risk</th><td class="sv-yes"><span aria-hidden="true">&#10003;</span><span class="sr-only">Included</span></td><td class="sv-no"><span aria-hidden="true">&ndash;</span><span class="sr-only">Not included</span></td><td class="sv-yes"><span aria-hidden="true">&#10003;</span><span class="sr-only">Included</span></td><td class="sv-yes"><span aria-hidden="true">&#10003;</span><span class="sr-only">Included</span></td></tr>
+              <tr><th scope="row">Pilot Results Report + readout</th><td class="sv-yes"><span aria-hidden="true">&#10003;</span><span class="sr-only">Included</span></td><td class="sv-no"><span aria-hidden="true">&ndash;</span><span class="sr-only">Not included</span></td><td class="sv-no"><span aria-hidden="true">&ndash;</span><span class="sr-only">Not included</span></td><td class="sv-no"><span aria-hidden="true">&ndash;</span><span class="sr-only">Not included</span></td></tr>
+              <tr><th scope="row">Year-to-Date Review</th><td class="sv-no"><span aria-hidden="true">&ndash;</span><span class="sr-only">Not included</span></td><td class="sv-no"><span aria-hidden="true">&ndash;</span><span class="sr-only">Not included</span></td><td class="sv-yes"><span aria-hidden="true">&#10003;</span><span class="sr-only">Included</span></td><td class="sv-yes"><span aria-hidden="true">&#10003;</span><span class="sr-only">Included</span></td></tr>
+              <tr><th scope="row">Year-end Review</th><td class="sv-no"><span aria-hidden="true">&ndash;</span><span class="sr-only">Not included</span></td><td class="sv-no"><span aria-hidden="true">&ndash;</span><span class="sr-only">Not included</span></td><td class="sv-no"><span aria-hidden="true">&ndash;</span><span class="sr-only">Not included</span></td><td class="sv-yes"><span aria-hidden="true">&#10003;</span><span class="sr-only">Included</span></td></tr>
+              <tr class="sv-group"><th scope="rowgroup" colspan="5">Administration</th></tr>
+              <tr><th scope="row">Integrations &amp; import</th><td class="sv-yes"><span aria-hidden="true">&#10003;</span><span class="sr-only">Included</span></td><td class="sv-yes"><span aria-hidden="true">&#10003;</span><span class="sr-only">Included</span></td><td class="sv-yes"><span aria-hidden="true">&#10003;</span><span class="sr-only">Included</span></td><td class="sv-yes"><span aria-hidden="true">&#10003;</span><span class="sr-only">Included</span></td></tr>
+              <tr><th scope="row">Audit &amp; controls</th><td class="sv-yes"><span aria-hidden="true">&#10003;</span><span class="sr-only">Included</span></td><td class="sv-yes"><span aria-hidden="true">&#10003;</span><span class="sr-only">Included</span></td><td class="sv-yes"><span aria-hidden="true">&#10003;</span><span class="sr-only">Included</span></td><td class="sv-yes"><span aria-hidden="true">&#10003;</span><span class="sr-only">Included</span></td></tr>
+              <tr><th scope="row">Workspace settings</th><td class="sv-yes"><span aria-hidden="true">&#10003;</span><span class="sr-only">Included</span></td><td class="sv-yes"><span aria-hidden="true">&#10003;</span><span class="sr-only">Included</span></td><td class="sv-yes"><span aria-hidden="true">&#10003;</span><span class="sr-only">Included</span></td><td class="sv-yes"><span aria-hidden="true">&#10003;</span><span class="sr-only">Included</span></td></tr>
+              <tr class="sv-group"><th scope="rowgroup" colspan="5">Limits</th></tr>
+              <tr><th scope="row">SKUs</th><td>1,500</td><td>300</td><td>1,500</td><td>5,000</td></tr>
+              <tr><th scope="row">Users</th><td>3</td><td>2</td><td>5</td><td>15</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="sv-footnote"><strong>Planner support:</strong> Planning Pilot includes weekly 30-minute check-ins in weeks 7&ndash;8. Growth includes a 1-hour planning review each month. Scale includes a dedicated planner, a weekly call and a monthly S&amp;OP meeting. Starter is self-serve with email support.</p>
+          <p class="sv-pricing-note">Prices are in Philippine pesos, before applicable taxes. Onboarding is &#8369;15,000 for Growth and &#8369;35,000 for Scale, waived for Planning Pilot graduates and for Starter.</p>
         </div>
+
+        <section class="sv-faq" aria-labelledby="sv-faq-heading">
+          <h3 id="sv-faq-heading">&ldquo;Why use StockVelocity if we can build our own?&rdquo;</h3>
+          <p class="sv-faq-lead">You can. Many brands start with a spreadsheet or an in-house tool. The question is what it costs you to get to the same place, and who keeps it running.</p>
+          <ul class="sv-faq-points">
+            <li><strong>It&rsquo;s already built.</strong>StockVelocity has 40+ modules across forecasting, replenishment, MRP, purchasing, inventory control and reporting. Building that in-house takes a developer months, before it gives you a single reorder recommendation.</li>
+            <li><strong>The hard part is the planning, not the screens.</strong>Five forecasting methods (including Croston for slow, irregular sellers), ABC/XYZ stock policies, safety stock and landed cost are set up by people who do supply chain planning for a living.</li>
+            <li><strong>You get a planner, not just software.</strong>A SCaaS Global planner reviews your numbers with you, so the plan turns into actual purchase orders.</li>
+            <li><strong>Someone else maintains it.</strong>Bug fixes, new features, security and audit controls are on us. Your team stays focused on selling.</li>
+            <li><strong>Results in 60 days, for &#8369;19,900.</strong>See the cash tied up in excess stock and your reorder plan before you commit to anything, and the fee is credited if you continue.</li>
+            <li><strong>Your data stays yours.</strong>Export it anytime. If you later decide to build your own, you start with clean data and a working planning model.</li>
+          </ul>
+        </section>
       </div>
     </section>
     <!-- END STOCKVELOCITY PRICING -->
