@@ -26,6 +26,18 @@
   }
   </script>
   <style>
+    /* Systems audience categories */
+    #systems .systems-category-nav { display: flex; flex-wrap: wrap; justify-content: center; gap: .65rem; margin: 1.5rem 0 2rem; }
+    #systems .systems-category-nav a { display: inline-block; padding: .65rem 1.15rem; border: 1px solid #cbd5e1; border-radius: 8px; color: #101827; background: #fff; text-decoration: none; font-weight: 600; }
+    #systems .systems-category-nav a:hover { background: #eef2ff; border-color: #64748b; }
+    #systems .systems-category-nav a:focus-visible { outline: 3px solid #2563eb; outline-offset: 3px; }
+    #systems .systems-category { scroll-margin-top: 7rem; margin-top: 2rem; }
+    #systems .systems-category + .systems-category { border-top: 1px solid #cbd5e1; padding-top: 2rem; margin-top: 2.5rem; }
+    #systems .systems-category-title { font-size: clamp(1.4rem, 3vw, 1.85rem); margin: 0 0 .45rem; color: inherit; }
+    #systems .systems-category-description { margin: 0 0 1.5rem; }
+    #systems .system-item h4 { font-size: clamp(1.25rem, 2.5vw, 1.65rem); line-height: 1.3; margin: 0 0 .65rem; color: inherit; }
+    #systems .system-item h4 span { font-size: .65em; font-weight: 500; white-space: normal; }
+
     /* StockVelocity plan comparison */
     .sv-plans .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
     .sv-plans { margin-top: 3rem; }
@@ -176,35 +188,58 @@
     </section>
 
     <section id="systems" aria-labelledby="systems-heading">
-      <h2 class="section-title" id="systems-heading">The SCaaS Global Supply Chain Systems</h2>
-      <p>Purpose-built tools designed to support the work—not replace human judgment. Each system focuses on a critical part of supply chain execution and can be introduced as your business needs evolve.</p>
+      <h2 class="section-title" id="systems-heading">The SCaaS Global Systems</h2>
+      <p>Purpose-built tools for businesses and professionals, designed to support smarter decisions, organized workflows and better execution.</p>
 
-      <article class="system-item">
-        <h3>StockVelocity <span>by SCaaS Global</span></h3>
-        <p><strong>Demand Forecasting, Inventory Planning &amp; Purchasing</strong></p>
-        <p>Know what to order, when to reorder and how different demand or lead-time scenarios may affect stock and cash. StockVelocity brings demand planning, inventory visibility, reorder planning, purchasing and production-related workflows into one planning environment.</p>
-        <a href="https://demo.stockvelocity-scaasglobal.com/" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Explore StockVelocity <span class="sr-only">(opens in a new tab)</span></a>
-      </article>
+      <nav class="systems-category-nav" aria-label="System categories">
+        <a href="#business-systems">Businesses</a>
+        <a href="#professional-systems">Professionals</a>
+      </nav>
 
-      <article class="system-item partner-velocity">
-        <h3>PartnerVelocity <span>by SCaaS Global</span></h3>
-        <p><strong>Supplier, Purchase Order &amp; Production Coordination</strong></p>
-        <p>Reduce the back-and-forth between your team, vendors and logistics partners. Coordinate purchase orders, production updates, quality checks, shipment readiness, issues and supplier performance in a more organized workflow.</p>
-        <div class="video-container">
-          <video controls preload="metadata" playsinline aria-label="PartnerVelocity demonstration">
-            <source src="PartnerVelocity_demo_1.mp4" type="video/mp4">
-            Your browser does not support video playback.
-          </video>
-        </div>
-        <a href="mailto:info@scaasglobal.com?subject=PartnerVelocity%20Inquiry" class="btn btn-partner">Ask About PartnerVelocity</a>
-      </article>
+      <div class="systems-category" id="business-systems" role="group" aria-labelledby="business-systems-heading">
+        <h3 class="systems-category-title" id="business-systems-heading">Businesses</h3>
+        <p class="systems-category-description">Connected supply chain systems for planning, supplier coordination and fulfillment.</p>
 
-      <article class="system-item">
-        <h3>ShipVelocity <span>by SCaaS Global</span></h3>
-        <p><strong>eCommerce Fulfillment &amp; Exception Management</strong></p>
-        <p>Improve oversight of orders, suppliers, shipment progress and fulfillment exceptions across growing online operations. ShipVelocity is designed to help teams spot delays, coordinate follow-ups and track delivery performance.</p>
-        <a href="mailto:info@scaasglobal.com?subject=ShipVelocity%20Inquiry" class="btn btn-primary">Ask About ShipVelocity</a>
-      </article>
+        <article class="system-item">
+          <h4>StockVelocity <span>by SCaaS Global</span></h4>
+          <p><strong>Demand Forecasting, Inventory Planning &amp; Purchasing</strong></p>
+          <p>Know what to order, when to reorder and how different demand or lead-time scenarios may affect stock and cash. StockVelocity brings demand planning, inventory visibility, reorder planning, purchasing and production-related workflows into one planning environment.</p>
+          <a href="https://demo.stockvelocity-scaasglobal.com/" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Explore StockVelocity <span class="sr-only">(opens in a new tab)</span></a>
+        </article>
+
+        <article class="system-item partner-velocity">
+          <h4>PartnerVelocity <span>by SCaaS Global</span></h4>
+          <p><strong>Supplier, Purchase Order &amp; Production Coordination</strong></p>
+          <p>Reduce the back-and-forth between your team, vendors and logistics partners. Coordinate purchase orders, production updates, quality checks, shipment readiness, issues and supplier performance in a more organized workflow.</p>
+          <div class="video-container">
+            <video controls preload="metadata" playsinline aria-label="PartnerVelocity demonstration">
+              <source src="PartnerVelocity_demo_1.mp4" type="video/mp4">
+              Your browser does not support video playback.
+            </video>
+          </div>
+          <a href="mailto:info@scaasglobal.com?subject=PartnerVelocity%20Inquiry" class="btn btn-partner">Ask About PartnerVelocity</a>
+        </article>
+
+        <article class="system-item">
+          <h4>ShipVelocity <span>by SCaaS Global</span></h4>
+          <p><strong>eCommerce Fulfillment &amp; Exception Management</strong></p>
+          <p>Improve oversight of orders, suppliers, shipment progress and fulfillment exceptions across growing online operations. ShipVelocity is designed to help teams spot delays, coordinate follow-ups and track delivery performance.</p>
+          <a href="mailto:info@scaasglobal.com?subject=ShipVelocity%20Inquiry" class="btn btn-primary">Ask About ShipVelocity</a>
+        </article>
+
+      </div>
+
+      <div class="systems-category" id="professional-systems" role="group" aria-labelledby="professional-systems-heading">
+        <h3 class="systems-category-title" id="professional-systems-heading">Professionals</h3>
+        <p class="systems-category-description">Practical digital tools for freelancers, remote workers, consultants and independent professionals.</p>
+
+        <article class="system-item">
+          <h4>OutputVelocity <span>by SCaaS Global</span></h4>
+          <p><strong>Data Analytics, Project Management &amp; Professional Productivity</strong></p>
+          <p>Manage projects, organize tasks, analyze data and prepare reports in one workspace. OutputVelocity is designed to help professionals reduce manual work, manage multiple client commitments and focus on delivering measurable results.</p>
+          <a href="mailto:info@scaasglobal.com?subject=OutputVelocity%20Inquiry" class="btn btn-primary">Ask About OutputVelocity</a>
+        </article>
+      </div>
     </section>
 
     <!-- FREE SUPPLY CHAIN CALCULATORS -->
